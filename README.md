@@ -2,7 +2,7 @@
 
 A design concept for a Kolkata wedding and event planner: a website that shows past events, explains services and turns visitors into clear enquiries with the date, venue, guest count and budget.
 
-**Live demo:** https://monkx01.github.io/da-louie-events-demo/
+**Live demo:** https://monkx01.github.io/da-louie-events-demo/?motion=on
 
 ## What it shows
 - Services: complete wedding planning, decor, haldi and mehendi, receptions, parties, corporate events
@@ -12,7 +12,11 @@ A design concept for a Kolkata wedding and event planner: a website that shows p
 - Works on phones and desktops
 
 ## Built with
-Plain HTML, CSS and JavaScript in a single file, hosted on GitHub Pages.
+- 3D hero in **Three.js**: falling rose and marigold petals and fairy lights, animated on the GPU with custom shaders
+- **GSAP + ScrollTrigger + SplitText**: intro sequence, line-by-line headline reveals, a pinned horizontal gallery, a progress rail and counters
+- **Lenis** smooth scrolling, magnetic buttons, a custom cursor and 3D tilt cards
+- Pauses the 3D scene when it is off screen, and respects the visitor's reduced-motion setting (add `?motion=on` to the link to force the full animation)
+- A single HTML file, hosted on GitHub Pages
 
 ## Note
 This is a concept made to show the business an idea. It is not the official Da Louie website and is not affiliated with it. Photos are placeholders and the form sends nothing.

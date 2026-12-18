@@ -6,250 +6,369 @@
 <meta name="robots" content="noindex, nofollow">
 <title>Da Louie Event Planner - Website concept (demo by Soumen Kundu)</title>
 <meta name="description" content="A design concept for a portfolio and enquiry website for Da Louie Event Planner, Kolkata. Demo only, not the official website.">
+<meta name="theme-color" content="#1a0f1d">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/lenis@1.3.31/dist/lenis.css">
 <style>
-:root{--ink:#1d1b22;--plum:#3b2142;--rose:#c9897a;--blush:#f6ece8;--gold:#b8924a;--paper:#fdfbf8;--muted:#77707a;--line:#ece3dd}
+:root{
+  --night:#140b17;--plum:#2b1631;--plum2:#3d2045;--wine:#5b2a49;--rose:#d99a8c;--blush:#f3e4dd;--cream:#fbf7f2;
+  --gold:#d8b46a;--gold2:#f0d59a;--ink:#1d1520;--muted:#8a7f8c;--line:rgba(29,21,32,.1);
+  --ease:cubic-bezier(.22,1,.36,1);
+}
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-family:Manrope,system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Manrope,system-ui,sans-serif;color:var(--ink);background:var(--cream);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
-.wrap{max-width:1140px;margin:0 auto;padding:0 24px}
+img,svg,canvas{display:block}
+.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
 .serif{font-family:"Cormorant Garamond",Georgia,serif}
-.demo-bar{background:var(--ink);color:#e9e1ea;font-size:13px;text-align:center;padding:8px 14px}
-.demo-bar b{color:#e5c48a}
-header{position:relative;z-index:10;width:100%}
-.nav{display:flex;justify-content:space-between;align-items:center;height:78px;color:#fff}
-.logo{font-family:"Cormorant Garamond",serif;font-size:28px;letter-spacing:.04em;font-weight:600}
-.logo small{display:block;font-family:Manrope;font-size:10px;letter-spacing:.32em;text-transform:uppercase;opacity:.8;margin-top:-4px}
-.links{display:flex;gap:30px;font-size:14px;opacity:.92}
-.pill{border:1px solid rgba(255,255,255,.7);border-radius:40px;padding:10px 20px;font-size:14px;font-weight:600}
+.kick{font-size:11.5px;letter-spacing:.34em;text-transform:uppercase;font-weight:700;color:var(--gold)}
+::selection{background:var(--gold2);color:var(--ink)}
 
-.hero{position:relative;min-height:640px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;overflow:hidden;background:#2b1830}
-.hero .bg{position:absolute;inset:0;background:
- radial-gradient(600px 400px at 80% 30%,rgba(229,196,138,.35),transparent 60%),
- radial-gradient(500px 500px at 15% 80%,rgba(201,137,122,.35),transparent 60%),
- linear-gradient(160deg,#2b1830 0%,#4a2650 55%,#6b3a52 100%)}
-.lights{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,226,170,.9) 0 1.5px,transparent 2.5px);background-size:46px 46px;mask-image:linear-gradient(180deg,#000 0%,transparent 55%);opacity:.55}
-.arch{position:absolute;right:6%;bottom:0;width:380px;height:470px;border-radius:190px 190px 0 0;border:2px solid rgba(229,196,138,.55);box-shadow:inset 0 0 0 16px rgba(229,196,138,.08)}
-.arch:before{content:"";position:absolute;inset:24px 24px 0;border-radius:166px 166px 0 0;border:1px dashed rgba(255,255,255,.35)}
-.flowers{position:absolute;right:calc(6% - 30px);bottom:0;width:440px;height:120px;background:
- radial-gradient(circle at 10% 70%,#e7a9a0 0 22px,transparent 23px),radial-gradient(circle at 22% 85%,#f3d3c3 0 18px,transparent 19px),
- radial-gradient(circle at 34% 72%,#c9897a 0 20px,transparent 21px),radial-gradient(circle at 66% 75%,#e7a9a0 0 20px,transparent 21px),
- radial-gradient(circle at 78% 86%,#f3d3c3 0 22px,transparent 23px),radial-gradient(circle at 90% 70%,#c9897a 0 18px,transparent 19px),
- radial-gradient(ellipse at 50% 100%,#5d7a4f 0 60%,transparent 61%)}
-.hero > .wrap{position:relative;padding-top:40px;padding-bottom:84px;width:100%}
-.kick{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#e5c48a;font-weight:700}
-.hero h1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(44px,6vw,78px);line-height:1;margin:16px 0 18px;max-width:640px}
-.hero h1 em{color:#f0cdb9}
-.hero p{max-width:480px;font-size:17px;opacity:.9}
-.ctas{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;border-radius:40px;padding:14px 26px;font-weight:700;font-size:14.5px}
-.btn.gold{background:#e5c48a;color:var(--ink)}
-.btn.line{border:1px solid rgba(255,255,255,.75);color:#fff}
+/* demo note */
+.demo-bar{background:#0c070e;color:#d9cfdc;font-size:12.5px;text-align:center;padding:8px 16px;letter-spacing:.01em}
+.demo-bar b{color:var(--gold2);font-weight:600}
+
+/* preloader */
+.loader{position:fixed;inset:0;z-index:100;background:var(--night);display:none;align-items:center;justify-content:center;flex-direction:column;gap:18px;color:#fff}
+.js .loader{display:flex}
+.loader .name{font-family:"Cormorant Garamond",serif;font-size:clamp(44px,7vw,84px);letter-spacing:.04em;line-height:1;overflow:hidden}
+.loader .name span{display:inline-block}
+.loader .bar{width:160px;height:1px;background:rgba(255,255,255,.15);overflow:hidden}
+.loader .bar i{display:block;height:100%;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left}
+
+/* cursor */
+.cursor,.cursor-ring{position:fixed;left:0;top:0;pointer-events:none;z-index:90;border-radius:50%;opacity:0}
+.cursor{width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--gold2)}
+.cursor-ring{width:38px;height:38px;margin:-19px 0 0 -19px;border:1px solid rgba(240,213,154,.55);transition:width .35s var(--ease),height .35s var(--ease),margin .35s var(--ease),background .35s}
+.cursor-ring.big{width:74px;height:74px;margin:-37px 0 0 -37px;background:rgba(240,213,154,.08)}
+@media (hover:hover) and (pointer:fine){.has-cursor .cursor,.has-cursor .cursor-ring{opacity:1}}
+
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:40;transition:transform .5s var(--ease),background .4s,backdrop-filter .4s}
+header.scrolled{background:rgba(20,11,23,.72);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+header.hide{transform:translateY(-100%)}
+.nav{display:flex;justify-content:space-between;align-items:center;height:80px;color:#fff}
+.logo{font-family:"Cormorant Garamond",serif;font-size:29px;letter-spacing:.05em;font-weight:600;line-height:1}
+.logo small{display:block;font-family:Manrope;font-size:9.5px;letter-spacing:.36em;text-transform:uppercase;color:var(--gold2);margin-top:5px;font-weight:600}
+.links{display:flex;gap:34px;font-size:13.5px;letter-spacing:.04em}
+.links a{position:relative;opacity:.86}
+.links a:after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:1px;background:var(--gold2);transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
+.links a:hover{opacity:1}.links a:hover:after{transform:scaleX(1);transform-origin:left}
+.pill{border:1px solid rgba(255,255,255,.45);border-radius:40px;padding:11px 22px;font-size:13px;font-weight:600;letter-spacing:.04em;display:inline-block}
+
+/* hero */
+.hero{position:relative;height:100vh;min-height:680px;overflow:hidden;color:#fff;background:
+  radial-gradient(900px 600px at 78% 30%,rgba(216,180,106,.22),transparent 60%),
+  radial-gradient(800px 700px at 10% 90%,rgba(217,154,140,.22),transparent 60%),
+  linear-gradient(165deg,#140b17 0%,#2b1631 45%,#4a2447 80%,#5b2a49 100%)}
+#gl{position:absolute;inset:0;width:100%;height:100%}
+.hero .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,11,23,.35) 0%,transparent 30%,transparent 55%,rgba(20,11,23,.75) 100%);pointer-events:none}
+.hero-inner{position:absolute;left:0;right:0;bottom:0;padding-bottom:9vh}
+.hero h1{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:clamp(50px,8.2vw,124px);line-height:.95;letter-spacing:-.01em;max-width:1000px;margin:20px 0 26px}
+.hero h1 em{font-style:italic;color:var(--gold2)}
+.hero p{max-width:470px;font-size:16.5px;color:rgba(255,255,255,.82)}
+.hero-row{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap}
+.ctas{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:50px;padding:16px 30px;font-weight:700;font-size:14px;letter-spacing:.03em;overflow:hidden;isolation:isolate}
+.btn span{position:relative;z-index:1}
+.btn.gold{background:var(--gold2);color:var(--ink)}
+.btn.gold:before{content:"";position:absolute;inset:0;background:#fff;transform:translateY(101%);transition:transform .55s var(--ease);z-index:0;border-radius:inherit}
+.btn.gold:hover:before{transform:none}
+.btn.ghost{border:1px solid rgba(255,255,255,.5);color:#fff}
 .btn.dark{background:var(--plum);color:#fff}
-.stats{display:flex;gap:40px;margin-top:44px;font-size:13.5px;opacity:.9}
-.stats b{display:block;font-family:"Cormorant Garamond",serif;font-size:32px;font-weight:600;color:#fff;line-height:1.1}
+.btn.dark:before{content:"";position:absolute;inset:0;background:var(--wine);transform:translateY(101%);transition:transform .55s var(--ease);z-index:0}
+.btn.dark:hover:before{transform:none}
+.scroll-cue{display:flex;align-items:center;gap:14px;font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:rgba(255,255,255,.65)}
+.scroll-cue i{display:block;width:1px;height:54px;background:linear-gradient(var(--gold2),transparent);transform-origin:top;animation:cue 2.2s var(--ease) infinite}
+@keyframes cue{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
 
-section{padding:92px 0}
-.sh{text-align:center;max-width:640px;margin:0 auto 46px}
-.sh .kick{color:var(--gold)}
-.sh h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(34px,4vw,50px);line-height:1.05;margin-top:10px;color:var(--plum)}
-.sh p{color:var(--muted);margin-top:12px}
+/* marquee */
+.marquee{background:var(--night);color:var(--gold2);overflow:hidden;border-top:1px solid rgba(240,213,154,.15)}
+.marquee .track{display:flex;width:max-content;animation:mq 38s linear infinite;will-change:transform}
+.marquee span{font-family:"Cormorant Garamond",serif;font-size:30px;font-style:italic;padding:18px 34px;white-space:nowrap;display:flex;align-items:center;gap:34px}
+.marquee span:after{content:"✦";font-style:normal;font-size:14px;color:var(--rose)}
+@keyframes mq{to{transform:translate3d(-50%,0,0)}}
 
-.services{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.svc{background:#fff;border:1px solid var(--line);border-radius:20px;padding:28px;transition:.2s}
-.svc:hover{transform:translateY(-4px);box-shadow:0 22px 40px -28px rgba(59,33,66,.5)}
-.svc .ic{width:48px;height:48px;border-radius:14px;background:var(--blush);display:flex;align-items:center;justify-content:center;margin-bottom:18px}
-.svc h3{font-family:"Cormorant Garamond",serif;font-size:26px;font-weight:600;color:var(--plum);line-height:1.1}
-.svc p{color:var(--muted);font-size:14.5px;margin-top:8px}
+section{position:relative}
+.pad{padding:130px 0}
+.sh{max-width:720px}
+.sh h2{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:clamp(40px,5.2vw,74px);line-height:1;color:var(--plum);margin-top:16px;letter-spacing:-.01em}
+.sh h2 em{font-style:italic;color:var(--wine)}
+.sh p{color:var(--muted);margin-top:18px;font-size:16.5px;max-width:540px}
 
-.work{background:var(--blush)}
-.tabs{display:flex;justify-content:center;gap:8px;margin-bottom:30px;flex-wrap:wrap}
-.tab{border:1px solid #e2d3cc;border-radius:30px;padding:8px 18px;font-size:14px;background:#fff}
-.tab.on{background:var(--plum);color:#fff;border-color:var(--plum)}
-.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:190px;gap:14px}
-.ph{border-radius:18px;position:relative;overflow:hidden;color:#fff;display:flex;align-items:flex-end;padding:16px;transition:opacity .2s}
-.ph.tall{grid-row:span 2}.ph.wide{grid-column:span 2}
-.ph:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(20,10,20,.65))}
-.ph div{position:relative;z-index:1}
-.ph b{font-family:"Cormorant Garamond",serif;font-size:22px;font-weight:600;display:block;line-height:1.1}
-.ph span{font-size:12.5px;opacity:.85}
-.ph.hide{display:none}
-.p1{background:radial-gradient(circle at 30% 30%,#f9d77e 0 6%,transparent 7%),radial-gradient(circle at 60% 50%,#f2a65a 0 9%,transparent 10%),linear-gradient(160deg,#f6c453,#e58a2e)}
-.p2{background:repeating-linear-gradient(90deg,rgba(255,255,255,.12) 0 2px,transparent 2px 22px),linear-gradient(160deg,#7a2f4f,#c0596e)}
-.p3{background:radial-gradient(circle at 50% 20%,rgba(255,240,200,.9) 0 3%,transparent 4%),radial-gradient(circle at 25% 35%,rgba(255,240,200,.7) 0 2%,transparent 3%),radial-gradient(circle at 75% 30%,rgba(255,240,200,.7) 0 2%,transparent 3%),linear-gradient(170deg,#231732,#4a2d5e)}
-.p4{background:radial-gradient(circle at 70% 40%,#f6e3d8 0 18%,transparent 19%),linear-gradient(160deg,#d9a7a0,#9e6a72)}
-.p5{background:repeating-radial-gradient(circle at 50% 120%,#f7e2a8 0 8px,#e9b85a 8px 16px)}
-.p6{background:linear-gradient(160deg,#2f5249,#6e9a7e)}
-.p7{background:radial-gradient(circle at 20% 80%,#fff 0 4%,transparent 5%),radial-gradient(circle at 80% 30%,#fff 0 3%,transparent 4%),linear-gradient(160deg,#87a7c9,#c3d4e6)}
-.gnote{text-align:center;color:var(--muted);font-size:13.5px;margin-top:20px}
+/* intro statement */
+.statement{background:var(--cream)}
+.statement .big{font-family:"Cormorant Garamond",serif;font-size:clamp(30px,3.6vw,52px);line-height:1.18;color:var(--plum);max-width:1050px}
+.statement .big em{color:var(--wine)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin-top:80px;border-top:1px solid var(--line);padding-top:40px}
+.stat b{display:block;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(48px,5vw,72px);line-height:1;color:var(--plum)}
+.stat span{font-size:14px;color:var(--muted)}
 
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;counter-reset:s}
-.step{border-top:2px solid var(--line);padding-top:20px;counter-increment:s}
-.step:before{content:"0" counter(s);font-family:"Cormorant Garamond",serif;font-size:40px;color:var(--rose);line-height:1}
-.step h3{font-size:16.5px;margin:10px 0 6px}
+/* services */
+.services-sec{background:var(--blush)}
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:64px;perspective:1200px}
+.svc{position:relative;background:var(--cream);border-radius:26px;padding:34px 30px 32px;transform-style:preserve-3d;will-change:transform;border:1px solid rgba(91,42,73,.08)}
+.svc .num{font-family:"Cormorant Garamond",serif;font-size:15px;color:var(--rose);letter-spacing:.1em}
+.svc .ic{width:58px;height:58px;border-radius:18px;background:linear-gradient(140deg,var(--plum),var(--wine));display:flex;align-items:center;justify-content:center;margin:20px 0 26px;transform:translateZ(30px)}
+.svc h3{font-family:"Cormorant Garamond",serif;font-size:29px;font-weight:500;color:var(--plum);line-height:1.08;transform:translateZ(20px)}
+.svc p{color:var(--muted);font-size:14.5px;margin-top:10px;transform:translateZ(10px)}
+.svc .shine{position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(400px circle at var(--mx,50%) var(--my,50%),rgba(240,213,154,.28),transparent 45%);opacity:0;transition:opacity .4s}
+.svc:hover .shine{opacity:1}
+
+/* horizontal gallery */
+.stories{background:var(--night);color:#fff;overflow:hidden}
+.stories .head{padding:120px 0 50px}
+.stories .sh h2{color:#fff}.stories .sh h2 em{color:var(--gold2)}.stories .sh p{color:#b8a9bb}
+.track{display:flex;gap:28px;padding:0 28px 120px;width:max-content}
+.story{position:relative;width:min(440px,78vw);height:min(560px,70vh);border-radius:28px;overflow:hidden;flex:none;cursor:pointer}
+.story.wide{width:min(680px,86vw)}
+.story .art{position:absolute;inset:-8% -14%;will-change:transform}
+.story .cap{position:absolute;left:0;right:0;bottom:0;padding:30px;background:linear-gradient(180deg,transparent,rgba(12,7,14,.82));z-index:2}
+.story .cap .kick{font-size:10.5px;color:var(--gold2)}
+.story .cap h3{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:36px;line-height:1.05;margin-top:8px}
+.story .cap p{font-size:13px;color:#c9bccb;margin-top:6px}
+.story .ph{position:absolute;top:20px;right:20px;z-index:2;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;background:rgba(255,255,255,.12);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-radius:30px;padding:6px 12px}
+.a1{background:radial-gradient(circle at 50% 38%,#f7d58d 0 7%,transparent 7.5%),repeating-conic-gradient(from 0deg at 50% 38%,#d93f2b 0 8deg,#f0a830 8deg 16deg),#e58a2e}
+.a1:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 120%,#6b1f1f 0 45%,transparent 46%)}
+.a2{background:radial-gradient(ellipse at 50% 100%,rgba(240,213,154,.55),transparent 55%),repeating-linear-gradient(90deg,rgba(255,240,210,.15) 0 2px,transparent 2px 34px),linear-gradient(170deg,#5b1530,#a33a55 60%,#d8735e)}
+.a2:after{content:"";position:absolute;left:30%;right:30%;top:16%;bottom:0;border-radius:200px 200px 0 0;border:3px solid rgba(240,213,154,.7);box-shadow:inset 0 0 0 18px rgba(240,213,154,.12)}
+.a3{background:radial-gradient(circle,rgba(255,236,190,.95) 0 1.5px,transparent 2.5px) 0 0/38px 38px,radial-gradient(ellipse at 50% 0%,rgba(255,220,160,.35),transparent 60%),linear-gradient(175deg,#1b1028,#3b2452 70%,#523063)}
+.a4{background:radial-gradient(circle at 25% 70%,#f6dcd2 0 9%,transparent 9.5%),radial-gradient(circle at 40% 78%,#e8aaa0 0 8%,transparent 8.5%),radial-gradient(circle at 62% 72%,#f6dcd2 0 10%,transparent 10.5%),radial-gradient(circle at 78% 80%,#d98d86 0 8%,transparent 8.5%),linear-gradient(170deg,#f1ddd6,#c99a9f 70%,#8e5a6c)}
+.a5{background:repeating-radial-gradient(circle at 50% 115%,#f7e2a8 0 14px,#e9b85a 14px 28px,#d98b3a 28px 42px)}
+.a6{background:radial-gradient(ellipse at 50% 110%,#25463c 0 40%,transparent 41%),radial-gradient(circle,rgba(255,245,215,.9) 0 1.5px,transparent 2.5px) 0 0/44px 30px,linear-gradient(175deg,#16262a,#2f5249 60%,#6e9a7e)}
+.end-card{display:flex;flex-direction:column;justify-content:center;padding:44px;background:linear-gradient(150deg,var(--plum2),var(--wine))}
+.end-card h3{font-family:"Cormorant Garamond",serif;font-weight:400;font-size:44px;line-height:1.05}
+.end-card p{color:#d7c8da;margin:14px 0 26px}
+
+@media (min-width:961px){
+  .js:not(.rm) .stories{height:100vh;min-height:640px;display:flex;flex-direction:column;justify-content:center}
+  .js:not(.rm) .stories .head{padding:70px 28px 34px;width:100%}
+  .js:not(.rm) .stories .track{padding-bottom:0}
+  .js:not(.rm) .story{height:min(500px,56vh)}
+}
+.rm .stories .track,.no-js .stories .track{padding-bottom:110px}
+/* process */
+.process{background:var(--cream)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:34px;margin-top:80px;position:relative}
+.steps .rail{position:absolute;left:0;right:0;top:0;height:1px;background:var(--line)}
+.steps .rail i{position:absolute;inset:0;background:linear-gradient(90deg,var(--gold),var(--rose));transform-origin:left;transform:scaleX(0)}
+.step{padding-top:34px}
+.step .n{font-family:"Cormorant Garamond",serif;font-size:58px;line-height:1;color:var(--rose)}
+.step h3{font-size:17px;margin:14px 0 8px;color:var(--plum)}
 .step p{font-size:14.5px;color:var(--muted)}
 
-.reviews{background:var(--plum);color:#efe5f0}
-.reviews .sh h2{color:#fff}.reviews .sh p{color:#cbbccd}
-.rcards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.rc{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:26px}
-.stars{color:#e5c48a;letter-spacing:3px}
-.rc p{margin:12px 0;font-family:"Cormorant Garamond",serif;font-size:21px;line-height:1.35;color:#fff}
-.rc small{color:#bfaec2}
+/* reviews */
+.reviews{background:var(--plum);color:#fff;overflow:hidden}
+.reviews .sh h2{color:#fff}.reviews .sh h2 em{color:var(--gold2)}.reviews .sh p{color:#c8b8cb}
+.rcards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:64px}
+.rc{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:32px}
+.stars{color:var(--gold2);letter-spacing:4px;font-size:14px}
+.rc p{margin:16px 0;font-family:"Cormorant Garamond",serif;font-size:23px;line-height:1.3}
+.rc small{color:#b9a8bd}
+.glow{position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(216,180,106,.18),transparent 65%);right:-200px;top:-200px;pointer-events:none}
 
-.enq .wrap{display:grid;grid-template-columns:.85fr 1.15fr;gap:54px;align-items:start}
-.enq h2{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(34px,4vw,50px);line-height:1.05;color:var(--plum);margin:10px 0 16px}
-.enq ul{list-style:none;margin-top:22px}
-.enq li{padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;display:flex;gap:14px}
+/* enquiry */
+.enq{background:var(--blush)}
+.enq .grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:70px;align-items:start}
+.enq ul{list-style:none;margin-top:34px}
+.enq li{padding:15px 0;border-bottom:1px solid rgba(91,42,73,.12);font-size:15px;display:flex;gap:16px}
 .enq li span:first-child{color:var(--muted);width:100px;flex:none}
-form{background:#fff;border:1px solid var(--line);border-radius:24px;padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:16px;box-shadow:0 30px 60px -45px rgba(59,33,66,.6)}
-label{font-size:13px;font-weight:600;color:#5b5360;display:flex;flex-direction:column;gap:7px}
-input,select,textarea{font:inherit;font-size:15px;border:1px solid var(--line);border-radius:12px;padding:12px 13px;background:var(--paper);color:var(--ink)}
-input:focus,select:focus,textarea:focus{outline:2px solid #e8cbbf;border-color:transparent}
+form{background:var(--cream);border-radius:30px;padding:38px;display:grid;grid-template-columns:1fr 1fr;gap:18px;box-shadow:0 40px 80px -50px rgba(43,22,49,.55)}
+label{font-size:12.5px;font-weight:700;letter-spacing:.03em;color:#5b5360;display:flex;flex-direction:column;gap:8px}
+input,select,textarea{font:inherit;font-size:15px;border:1px solid rgba(91,42,73,.15);border-radius:14px;padding:13px 14px;background:#fff;color:var(--ink);transition:border-color .3s,box-shadow .3s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--rose);box-shadow:0 0 0 4px rgba(217,154,140,.18)}
 .full{grid-column:1/-1}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:1px solid var(--line);border-radius:30px;padding:7px 14px;font-size:13.5px;background:var(--paper)}
+.chip{border:1px solid rgba(91,42,73,.18);border-radius:30px;padding:8px 16px;font-size:13.5px;background:#fff;transition:background .3s,color .3s,border-color .3s}
 .chip.on{background:var(--plum);border-color:var(--plum);color:#fff}
-.range{display:flex;justify-content:space-between;font-size:13px;color:var(--muted)}
-input[type=range]{padding:0;accent-color:var(--plum)}
+.range{display:flex;justify-content:space-between;font-size:12.5px;color:var(--muted);font-weight:500}
+input[type=range]{padding:0;accent-color:var(--wine);border:0;background:none;box-shadow:none}
 
-footer{background:var(--ink);color:#b9b1bc;padding:46px 0;font-size:14px}
-footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
-footer .logo{color:#fff}
+footer{background:var(--night);color:#a99cad;padding:70px 0 50px;font-size:14px}
+footer .top{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;padding-bottom:40px;border-bottom:1px solid rgba(255,255,255,.08)}
+footer .huge{font-family:"Cormorant Garamond",serif;font-size:clamp(54px,9vw,140px);line-height:.9;color:#fff;font-weight:400}
+footer .huge em{color:var(--gold2)}
+footer .bottom{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-top:26px}
 
-.modal{position:fixed;inset:0;background:rgba(20,10,22,.55);display:none;align-items:center;justify-content:center;padding:20px;z-index:50}
+.modal{position:fixed;inset:0;background:rgba(12,7,14,.6);display:none;align-items:center;justify-content:center;padding:20px;z-index:80;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .modal.show{display:flex}
-.box{background:var(--paper);border-radius:22px;max-width:470px;width:100%;padding:32px}
-.box h3{font-family:"Cormorant Garamond",serif;font-size:32px;font-weight:500;color:var(--plum)}
-.summary{background:var(--blush);border-radius:14px;padding:16px;margin:16px 0;font-size:14.5px}
-.summary div{display:flex;justify-content:space-between;gap:14px;padding:3px 0}
+.box{background:var(--cream);border-radius:28px;max-width:480px;width:100%;padding:36px}
+.box h3{font-family:"Cormorant Garamond",serif;font-size:36px;font-weight:400;color:var(--plum)}
+.summary{background:var(--blush);border-radius:16px;padding:18px;margin:18px 0;font-size:14.5px}
+.summary div{display:flex;justify-content:space-between;gap:14px;padding:4px 0}
 .summary span:first-child{color:var(--muted)}
 
-@media (max-width:900px){
- .links{display:none}.arch,.flowers{opacity:.35}
- .services,.rcards{grid-template-columns:1fr}
- .gallery{grid-template-columns:1fr 1fr}
- .steps{grid-template-columns:1fr 1fr}
- .enq .wrap{grid-template-columns:1fr}
- form{grid-template-columns:1fr}
+/* split-text lines */
+.line-mask{overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+
+@media (max-width:960px){
+  .links{display:none}
+  .services,.rcards{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .enq .grid{grid-template-columns:1fr;gap:40px}
+  form{grid-template-columns:1fr;padding:26px}
+  .track{flex-direction:column;width:auto;padding:0 20px 90px}
+  .story,.story.wide{width:100%;height:440px}
+  .stats{grid-template-columns:1fr 1fr 1fr;gap:14px}
+  .pad{padding:96px 0}
+  .scroll-cue{display:none}
 }
+@media (max-width:640px){
+  .demo-bar{font-size:11px;padding:6px 12px;line-height:1.4}
+  .nav{height:64px}
+  .logo{font-size:24px}.logo small{font-size:8.5px;letter-spacing:.28em}
+  .pill{white-space:nowrap;padding:9px 16px;font-size:12px}
+  .hero{height:auto;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end}
+  .hero-inner{position:relative;padding-top:170px;padding-bottom:56px}
+  .hero h1{margin:16px 0 20px}
+}
+.rm .marquee .track,.rm .scroll-cue i{animation:none}
+.rm .stories .track{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+.rm .story{scroll-snap-align:start}
 </style>
 </head>
 <body>
-<div class="demo-bar"><b>Design concept</b> made by Soumen Kundu to show Da Louie Event Planner what its own website could look like. Not the official website: photos are placeholders and the form sends nothing.</div>
+<script>document.documentElement.classList.add('js');window.__forceMotion=/[?&]motion=on/.test(location.search);window.__reduce=matchMedia('(prefers-reduced-motion: reduce)').matches&&!window.__forceMotion;if(window.__reduce)document.documentElement.classList.add('rm')</script>
 
-<section class="hero" style="padding:0">
-  <div class="bg"></div><div class="lights"></div><div class="arch"></div><div class="flowers"></div>
-  <header><div class="wrap nav">
-    <div class="logo">Da Louie<small>Event Planner · Kolkata</small></div>
-    <nav class="links"><a href="#services">Services</a><a href="#work">Our work</a><a href="#process">How we work</a><a href="#enquire">Enquire</a></nav>
-    <a href="#enquire" class="pill">Plan my event</a>
-  </div></header>
+<div class="loader" id="loader" aria-hidden="true">
+  <div class="name"><span>D</span><span>a</span><span>&nbsp;</span><span>L</span><span>o</span><span>u</span><span>i</span><span>e</span></div>
+  <div class="bar"><i></i></div>
+</div>
+<div class="cursor" id="cur"></div><div class="cursor-ring" id="ring"></div>
+
+
+<header id="hdr"><div class="demo-bar"><b>Design concept</b> made by Soumen Kundu to show Da Louie Event Planner what its own website could look like. Not the official website: photos are placeholders and the form sends nothing.</div><div class="wrap nav">
+  <a href="#top" class="logo" data-cursor>Da Louie<small>Event Planner · Kolkata</small></a>
+  <nav class="links"><a href="#services">Services</a><a href="#work">Our work</a><a href="#process">How we work</a><a href="#enquire">Enquire</a></nav>
+  <a href="#enquire" class="pill magnetic" data-cursor>Plan my event</a>
+</div></header>
+
+<main id="top">
+<section class="hero" id="hero">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="veil"></div>
+  <div class="hero-inner"><div class="wrap">
+    <div class="kick hero-fade">Weddings · Haldi · Receptions · Celebrations</div>
+    <h1 id="heroTitle">Your celebration, <em>designed</em> from first idea to last guest</h1>
+    <div class="hero-row">
+      <div>
+        <p class="hero-fade">Complete wedding planning and decor in Kolkata. Tell us the date and the dream; we handle the decor, the vendors and the day itself.</p>
+        <div class="ctas hero-fade">
+          <a href="#enquire" class="btn gold magnetic" data-cursor><span>Check my date</span></a>
+          <a href="#work" class="btn ghost magnetic" data-cursor><span>See our work</span></a>
+        </div>
+      </div>
+      <div class="scroll-cue hero-fade"><i></i>Scroll</div>
+    </div>
+  </div></div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track">
+  <span>Weddings</span><span>Haldi</span><span>Mehendi</span><span>Sangeet</span><span>Receptions</span><span>Boubhat</span><span>Birthdays</span><span>Anniversaries</span>
+  <span>Weddings</span><span>Haldi</span><span>Mehendi</span><span>Sangeet</span><span>Receptions</span><span>Boubhat</span><span>Birthdays</span><span>Anniversaries</span>
+</div></div>
+
+<section class="statement pad">
   <div class="wrap">
-    <div class="kick">Weddings · Haldi · Receptions · Celebrations</div>
-    <h1>Your celebration, <em>designed</em> and run from first idea to last guest</h1>
-    <p>Complete wedding planning and decor in Kolkata. Tell us the date and the dream; we handle the decor, the vendors and the day itself.</p>
-    <div class="ctas"><a href="#enquire" class="btn gold">Check my date</a><a href="#work" class="btn line">See our work</a></div>
+    <div class="kick reveal">Da Louie Event Planner</div>
+    <p class="big split" style="margin-top:22px">We plan weddings the way families dream them: every function, every flower and every guest looked after, so that on the day <em>you simply celebrate.</em></p>
     <div class="stats">
-      <div><b>4.9 ★</b>on Google Maps</div>
-      <div><b>89+</b>Google reviews</div>
-      <div><b>End to end</b>planning and decor</div>
+      <div class="stat reveal"><b><span class="count" data-to="4.9" data-dec="1">0</span>★</b><span>rating on Google Maps</span></div>
+      <div class="stat reveal"><b><span class="count" data-to="89">0</span>+</b><span>reviews from families</span></div>
+      <div class="stat reveal"><b>360°</b><span>planning, decor and day-of management</span></div>
     </div>
   </div>
 </section>
 
-<section id="services">
+<section class="services-sec pad" id="services">
   <div class="wrap">
-    <div class="sh"><div class="kick">What we do</div><h2>Everything for the big day, under one team</h2><p>Book one service or hand us the whole celebration.</p></div>
+    <div class="sh"><div class="kick reveal">What we do</div><h2 class="split">Everything for the big day, <em>one team</em></h2><p class="reveal">Book one service or hand us the whole celebration.</p></div>
     <div class="services">
-      <div class="svc"><div class="ic"><svg width="24" height="24" fill="none" stroke="#3b2142" stroke-width="1.6"><circle cx="9" cy="13" r="5"/><circle cx="15" cy="13" r="5"/></svg></div><h3>Complete wedding planning</h3><p>Budget, venue, vendors, guest flow and a run sheet for every function, managed by one planner.</p></div>
-      <div class="svc"><div class="ic"><svg width="24" height="24" fill="none" stroke="#3b2142" stroke-width="1.6"><path d="M12 3c2 3 2 6 0 9-2-3-2-6 0-9z"/><path d="M12 12c3-2 6-2 9 0-3 2-6 2-9 0zM12 12c-3-2-6-2-9 0 3 2 6 2 9 0z"/><path d="M12 12v9"/></svg></div><h3>Decor and stage design</h3><p>Mandap, stage, entry and table decor designed around your theme, colours and venue.</p></div>
-      <div class="svc"><div class="ic"><svg width="24" height="24" fill="none" stroke="#3b2142" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></div><h3>Haldi, mehendi and sangeet</h3><p>Bright, playful setups for the pre-wedding functions, from marigold walls to seating and music.</p></div>
-      <div class="svc"><div class="ic"><svg width="24" height="24" fill="none" stroke="#3b2142" stroke-width="1.6"><path d="M4 20h16M6 20V10l6-5 6 5v10"/><path d="M10 20v-5h4v5"/></svg></div><h3>Receptions</h3><p>Elegant evening decor, lighting and guest experience for the reception and boubhat.</p></div>
-      <div class="svc"><div class="ic"><svg width="24" height="24" fill="none" stroke="#3b2142" stroke-width="1.6"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M12 10v10M4 14h16M12 10c-2-4-6-4-6-1s6 1 6 1zm0 0c2-4 6-4 6-1s-6 1-6 1z"/></svg></div><h3>Birthdays and anniversaries</h3><p>Themed decor for first birthdays, milestone birthdays and anniversary nights.</p></div>
-      <div class="svc"><div class="ic"><svg width="24" height="24" fill="none" stroke="#3b2142" stroke-width="1.6"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5h8v2"/></svg></div><h3>Corporate and social events</h3><p>Launches, office parties and community events, planned to schedule and budget.</p></div>
+      <article class="svc tilt"><div class="shine"></div><div class="num">01</div><div class="ic"><svg width="26" height="26" fill="none" stroke="#f0d59a" stroke-width="1.5"><circle cx="10" cy="14" r="6"/><circle cx="16" cy="14" r="6"/></svg></div><h3>Complete wedding planning</h3><p>Budget, venue, vendors, guest flow and a run sheet for every function, managed by one planner.</p></article>
+      <article class="svc tilt"><div class="shine"></div><div class="num">02</div><div class="ic"><svg width="26" height="26" fill="none" stroke="#f0d59a" stroke-width="1.5"><path d="M13 3c2.4 3.4 2.4 6.8 0 10-2.4-3.2-2.4-6.6 0-10z"/><path d="M13 13c3.4-2.2 6.8-2.2 10 0-3.2 2.2-6.6 2.2-10 0zM13 13c-3.4-2.2-6.8-2.2-10 0 3.2 2.2 6.6 2.2 10 0z"/><path d="M13 13v10"/></svg></div><h3>Decor and stage design</h3><p>Mandap, stage, entry and table decor designed around your theme, colours and venue.</p></article>
+      <article class="svc tilt"><div class="shine"></div><div class="num">03</div><div class="ic"><svg width="26" height="26" fill="none" stroke="#f0d59a" stroke-width="1.5"><circle cx="13" cy="13" r="4.5"/><path d="M13 2v3.5M13 20.5V24M2 13h3.5M20.5 13H24M5.2 5.2l2.5 2.5M18.3 18.3l2.5 2.5M20.8 5.2l-2.5 2.5M7.7 18.3l-2.5 2.5"/></svg></div><h3>Haldi, mehendi and sangeet</h3><p>Bright, playful setups for the pre-wedding functions, from marigold walls to seating and music.</p></article>
+      <article class="svc tilt"><div class="shine"></div><div class="num">04</div><div class="ic"><svg width="26" height="26" fill="none" stroke="#f0d59a" stroke-width="1.5"><path d="M4 22h18M6 22V11l7-6 7 6v11"/><path d="M10.5 22v-5.5h5V22"/></svg></div><h3>Receptions and boubhat</h3><p>Elegant evening decor, lighting and guest experience for the reception.</p></article>
+      <article class="svc tilt"><div class="shine"></div><div class="num">05</div><div class="ic"><svg width="26" height="26" fill="none" stroke="#f0d59a" stroke-width="1.5"><rect x="4" y="11" width="18" height="11" rx="2"/><path d="M13 11v11M4 15.5h18M13 11c-2-4.4-6.5-4.4-6.5-1.1S13 11 13 11zm0 0c2-4.4 6.5-4.4 6.5-1.1S13 11 13 11z"/></svg></div><h3>Birthdays and anniversaries</h3><p>Themed decor for first birthdays, milestone birthdays and anniversary nights.</p></article>
+      <article class="svc tilt"><div class="shine"></div><div class="num">06</div><div class="ic"><svg width="26" height="26" fill="none" stroke="#f0d59a" stroke-width="1.5"><rect x="3" y="8" width="20" height="14" rx="2"/><path d="M9 8V5.5h8V8"/></svg></div><h3>Corporate and social events</h3><p>Launches, office parties and community events, planned to schedule and budget.</p></article>
     </div>
   </div>
 </section>
 
-<section class="work" id="work">
-  <div class="wrap">
-    <div class="sh"><div class="kick">Our work</div><h2>Celebrations we've designed</h2><p>Browse by function. On the real site, each card opens a full photo story of the event.</p></div>
-    <div class="tabs" id="tabs">
-      <button class="tab on" data-f="all">All</button><button class="tab" data-f="wedding">Weddings</button><button class="tab" data-f="haldi">Haldi &amp; mehendi</button><button class="tab" data-f="reception">Receptions</button><button class="tab" data-f="party">Parties</button>
-    </div>
-    <div class="gallery" id="gallery">
-      <div class="ph p2 tall" data-f="wedding"><div><b>Red and gold mandap</b><span>Wedding · Placeholder</span></div></div>
-      <div class="ph p1 wide" data-f="haldi"><div><b>Marigold haldi courtyard</b><span>Haldi · Placeholder</span></div></div>
-      <div class="ph p3" data-f="reception"><div><b>Fairy-light reception</b><span>Reception · Placeholder</span></div></div>
-      <div class="ph p4" data-f="wedding"><div><b>Pastel floral stage</b><span>Wedding · Placeholder</span></div></div>
-      <div class="ph p5" data-f="haldi"><div><b>Mehendi lounge</b><span>Mehendi · Placeholder</span></div></div>
-      <div class="ph p6 wide" data-f="reception"><div><b>Garden boubhat evening</b><span>Reception · Placeholder</span></div></div>
-      <div class="ph p7" data-f="party"><div><b>First birthday, sky theme</b><span>Party · Placeholder</span></div></div>
-    </div>
-    <p class="gnote">Placeholder artwork. The real website shows Da Louie's own event photos.</p>
+<section class="stories" id="work">
+  <div class="wrap head"><div class="sh"><div class="kick reveal">Our work</div><h2 class="split">Celebrations <em>we've designed</em></h2><p class="reveal">Keep scrolling to walk through a few of our setups. On the real site, each one opens a full photo story.</p></div></div>
+  <div class="track" id="track">
+    <article class="story" data-cursor-label><div class="art a2"></div><span class="ph">Placeholder</span><div class="cap"><div class="kick">Wedding</div><h3>Red and gold mandap</h3><p>Your real event photos go here</p></div></article>
+    <article class="story wide"><div class="art a1"></div><span class="ph">Placeholder</span><div class="cap"><div class="kick">Haldi</div><h3>Marigold courtyard</h3><p>Your real event photos go here</p></div></article>
+    <article class="story"><div class="art a3"></div><span class="ph">Placeholder</span><div class="cap"><div class="kick">Reception</div><h3>Under a sky of fairy lights</h3><p>Your real event photos go here</p></div></article>
+    <article class="story"><div class="art a4"></div><span class="ph">Placeholder</span><div class="cap"><div class="kick">Wedding</div><h3>Pastel floral stage</h3><p>Your real event photos go here</p></div></article>
+    <article class="story wide"><div class="art a6"></div><span class="ph">Placeholder</span><div class="cap"><div class="kick">Boubhat</div><h3>Garden evening</h3><p>Your real event photos go here</p></div></article>
+    <article class="story"><div class="art a5"></div><span class="ph">Placeholder</span><div class="cap"><div class="kick">Mehendi</div><h3>Sunlit mehendi lounge</h3><p>Your real event photos go here</p></div></article>
+    <article class="story end-card"><h3>Your celebration could be next.</h3><p>Tell us your date and we'll share ideas for your theme.</p><a href="#enquire" class="btn gold magnetic" data-cursor style="align-self:flex-start"><span>Check my date</span></a></article>
   </div>
 </section>
 
-<section id="process">
+<section class="process pad" id="process">
   <div class="wrap">
-    <div class="sh"><div class="kick">How we work</div><h2>Calm planning, a beautiful day</h2></div>
-    <div class="steps">
-      <div class="step"><h3>Tell us your plan</h3><p>Share the date, venue, guest count and budget through the form or WhatsApp.</p></div>
-      <div class="step"><h3>Meet and design</h3><p>We meet, understand your style and share a decor concept and quote.</p></div>
-      <div class="step"><h3>We handle vendors</h3><p>Decor, lights, flowers and logistics are booked and coordinated by our team.</p></div>
-      <div class="step"><h3>Enjoy the day</h3><p>Our team runs every function on the day, so your family can simply celebrate.</p></div>
+    <div class="sh"><div class="kick reveal">How we work</div><h2 class="split">Calm planning, <em>a beautiful day</em></h2></div>
+    <div class="steps" id="steps">
+      <div class="rail"><i id="rail"></i></div>
+      <div class="step"><div class="n">01</div><h3>Tell us your plan</h3><p>Share the date, venue, guest count and budget through the form or WhatsApp.</p></div>
+      <div class="step"><div class="n">02</div><h3>Meet and design</h3><p>We meet, understand your style and share a decor concept and quote.</p></div>
+      <div class="step"><div class="n">03</div><h3>We handle vendors</h3><p>Decor, lights, flowers and logistics are booked and coordinated by our team.</p></div>
+      <div class="step"><div class="n">04</div><h3>Enjoy the day</h3><p>Our team runs every function on the day, so your family can simply celebrate.</p></div>
     </div>
   </div>
 </section>
 
-<section class="reviews">
+<section class="reviews pad">
+  <div class="glow"></div>
   <div class="wrap">
-    <div class="sh"><div class="kick" style="color:#e5c48a">Kind words</div><h2>Rated 4.9 by families on Google</h2><p>On the real site, your latest Google reviews appear here automatically.</p></div>
+    <div class="sh"><div class="kick reveal">Kind words</div><h2 class="split">Rated <em>4.9</em> by families on Google</h2><p class="reveal">On the real site, your latest Google reviews appear here automatically.</p></div>
     <div class="rcards">
-      <div class="rc"><div class="stars">★★★★★</div><p>Your clients' own words about the decor and the team go here.</p><small>Review from Google · placeholder</small></div>
-      <div class="rc"><div class="stars">★★★★★</div><p>A second real review, for example about a haldi and wedding day you managed.</p><small>Review from Google · placeholder</small></div>
-      <div class="rc"><div class="stars">★★★★★</div><p>A third real review, for example about value and on-time setup.</p><small>Review from Google · placeholder</small></div>
+      <div class="rc reveal"><div class="stars">★★★★★</div><p>Your clients' own words about the decor and the team go here.</p><small>Review from Google · placeholder</small></div>
+      <div class="rc reveal"><div class="stars">★★★★★</div><p>A second real review, for example about a haldi and wedding day you managed.</p><small>Review from Google · placeholder</small></div>
+      <div class="rc reveal"><div class="stars">★★★★★</div><p>A third real review, for example about value and on-time setup.</p><small>Review from Google · placeholder</small></div>
     </div>
   </div>
 </section>
 
-<section class="enq" id="enquire">
-  <div class="wrap">
-    <div>
-      <div class="kick" style="color:var(--gold)">Enquire</div>
-      <h2>Is your date free? Let's find out</h2>
-      <p style="color:var(--muted)">Fill this in and we'll call you back with ideas and a rough plan. The more you share, the better our first suggestion.</p>
-      <ul>
+<section class="enq pad" id="enquire">
+  <div class="wrap grid">
+    <div class="sh">
+      <div class="kick reveal">Enquire</div>
+      <h2 class="split">Is your date free? <em>Let's find out</em></h2>
+      <p class="reveal">Fill this in and we'll call you back with ideas and a rough plan. The more you share, the better our first suggestion.</p>
+      <ul class="reveal">
         <li><span>Based in</span><span>Kolkata, West Bengal</span></li>
         <li><span>We plan</span><span>Weddings, pre-wedding functions, receptions, parties</span></li>
         <li><span>Reply</span><span>Usually the same day, on call or WhatsApp</span></li>
       </ul>
     </div>
-    <form id="enqForm">
-      <label>Your name<input required placeholder="Full name" id="fName"></label>
-      <label>Phone<input required placeholder="10-digit mobile" pattern="[6-9][0-9]{9}" id="fPhone"></label>
-      <div class="full"><label style="margin-bottom:8px">Which functions?</label><div class="chips" id="chips">
+    <form id="enqForm" class="reveal">
+      <label>Your name<input required placeholder="Full name" id="fName" autocomplete="name"></label>
+      <label>Phone<input required placeholder="10-digit mobile" pattern="[6-9][0-9]{9}" id="fPhone" inputmode="numeric" autocomplete="tel"></label>
+      <div class="full"><label style="margin-bottom:10px">Which functions?</label><div class="chips" id="chips">
         <button type="button" class="chip on">Wedding</button><button type="button" class="chip">Haldi</button><button type="button" class="chip">Mehendi</button><button type="button" class="chip">Sangeet</button><button type="button" class="chip">Reception</button><button type="button" class="chip">Birthday</button><button type="button" class="chip">Corporate</button>
       </div></div>
       <label>Event date<input type="date" required id="fDate"></label>
       <label>Venue or area<input placeholder="e.g. Salt Lake, or venue name" id="fVenue"></label>
       <label>Guests<select id="fGuests"><option>Under 100</option><option selected>100 to 300</option><option>300 to 600</option><option>600+</option></select></label>
       <label>Theme or colours<input placeholder="e.g. pastel florals, red and gold" id="fTheme"></label>
-      <label class="full">Approximate decor budget: <b id="bval">₹3 lakh</b><input type="range" min="1" max="15" step="0.5" value="3" id="fBudget"><div class="range"><span>₹1 lakh</span><span>₹15 lakh+</span></div></label>
+      <label class="full">Approximate decor budget: <b id="bval" style="color:var(--wine)">₹3 lakh</b><input type="range" min="1" max="15" step="0.5" value="3" id="fBudget"><div class="range"><span>₹1 lakh</span><span>₹15 lakh+</span></div></label>
       <label class="full">Anything else?<textarea rows="3" placeholder="Tell us about the families, the venue or a look you love" id="fMsg"></textarea></label>
-      <button class="btn dark full">Send enquiry</button>
+      <button class="btn dark full magnetic" data-cursor><span>Send enquiry</span></button>
     </form>
   </div>
 </section>
+</main>
 
 <footer><div class="wrap">
-  <div><div class="logo">Da Louie<small>Event Planner · Kolkata</small></div></div>
-  <div>Concept website designed and built by <b style="color:#fff">Soumen Kundu</b>, freelance web &amp; app developer, Kolkata.<br>Not affiliated with or endorsed by Da Louie Event Planner.</div>
+  <div class="top"><div class="huge">Let's plan<br>something <em>beautiful.</em></div><a href="#enquire" class="btn gold magnetic" data-cursor><span>Start planning</span></a></div>
+  <div class="bottom"><div class="logo" style="color:#fff">Da Louie<small>Event Planner · Kolkata</small></div><div>Concept website designed and built by <b style="color:#fff">Soumen Kundu</b>, freelance web &amp; app developer, Kolkata.<br>Not affiliated with or endorsed by Da Louie Event Planner.</div></div>
 </div></footer>
 
 <div class="modal" id="done"><div class="box">
@@ -257,29 +376,312 @@ footer .logo{color:#fff}
   <p style="color:var(--muted)">On the real website, Da Louie would get this enquiry instantly on WhatsApp and email:</p>
   <div class="summary" id="sum"></div>
   <p style="font-size:13px;color:var(--muted)">This is a demo, so nothing was sent.</p>
-  <button class="btn dark" style="margin-top:16px" onclick="document.getElementById('done').classList.remove('show')">Close</button>
+  <button class="btn dark" style="margin-top:18px" id="closeDone"><span>Close</span></button>
 </div></div>
 
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/SplitText.min.js"></script>
+<script src="https://unpkg.com/lenis@1.3.31/dist/lenis.min.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js"}}</script>
+
+<!-- Page interactions and scroll animations -->
 <script>
-const $=s=>document.querySelector(s);
-document.getElementById("tabs").addEventListener("click",e=>{
-  const t=e.target.closest(".tab"); if(!t) return;
-  document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x===t));
-  document.querySelectorAll(".ph").forEach(p=>p.classList.toggle("hide",t.dataset.f!="all"&&p.dataset.f!=t.dataset.f));
+(() => {
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const reduce = window.__reduce;
+  const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
+
+  /* ---------- form and small UI (works with or without GSAP) ---------- */
+  $("#chips").addEventListener("click", e => { const c = e.target.closest(".chip"); if (c) c.classList.toggle("on"); });
+  const b = $("#fBudget"), showB = () => $("#bval").textContent = b.value >= 15 ? "₹15 lakh+" : "₹" + b.value + " lakh";
+  b.addEventListener("input", showB); showB();
+  $("#fDate").min = new Date().toISOString().slice(0, 10);
+  $("#enqForm").addEventListener("submit", e => {
+    e.preventDefault();
+    const fx = $$(".chip.on").map(c => c.textContent).join(", ") || "Not chosen";
+    const d = $("#fDate").value ? new Date($("#fDate").value).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" }) : "";
+    const rows = [["Functions", fx], ["Date", d], ["Venue", $("#fVenue").value || "Not decided"], ["Guests", $("#fGuests").value], ["Theme", $("#fTheme").value || "Open to ideas"], ["Decor budget", $("#bval").textContent]];
+    $("#dName").textContent = $("#fName").value.split(" ")[0];
+    $("#sum").innerHTML = rows.map(r => `<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join("");
+    $("#done").classList.add("show");
+    if (window.gsap && !reduce) gsap.fromTo("#done .box", { y: 40, opacity: 0, scale: .96 }, { y: 0, opacity: 1, scale: 1, duration: .7, ease: "expo.out" });
+  });
+  $("#closeDone").addEventListener("click", () => $("#done").classList.remove("show"));
+
+  const loader = $("#loader");
+  if (!window.gsap) { loader.remove(); return; }
+  gsap.registerPlugin(ScrollTrigger, SplitText);
+
+  /* ---------- smooth scroll ---------- */
+  let lenis = null;
+  if (!reduce && window.Lenis) {
+    lenis = new Lenis({ autoRaf: false, lerp: 0.085, wheelMultiplier: 1, smoothWheel: true });
+    lenis.on("scroll", ScrollTrigger.update);
+    gsap.ticker.add(t => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+    lenis.stop();
+  }
+  $$('a[href^="#"]').forEach(a => a.addEventListener("click", e => {
+    const id = a.getAttribute("href"); if (id.length < 2) return;
+    const t = document.querySelector(id); if (!t) return;
+    e.preventDefault();
+    lenis ? lenis.scrollTo(t, { offset: -10, duration: 1.6 }) : t.scrollIntoView({ behavior: reduce ? "auto" : "smooth" });
+  }));
+
+  /* ---------- header hide / show ---------- */
+  const hdr = $("#hdr"); let lastY = 0;
+  ScrollTrigger.create({ start: 0, end: "max", onUpdate: self => {
+    const y = self.scroll();
+    hdr.classList.toggle("scrolled", y > 60);
+    hdr.classList.toggle("hide", y > lastY && y > 400);
+    lastY = y;
+  }});
+
+  /* ---------- custom cursor + magnetic buttons ---------- */
+  if (fine && !reduce) {
+    document.documentElement.classList.add("has-cursor");
+    const cx = gsap.quickTo("#cur", "x", { duration: .12, ease: "power3" }), cy = gsap.quickTo("#cur", "y", { duration: .12, ease: "power3" });
+    const rx = gsap.quickTo("#ring", "x", { duration: .45, ease: "power3" }), ry = gsap.quickTo("#ring", "y", { duration: .45, ease: "power3" });
+    addEventListener("pointermove", e => { cx(e.clientX); cy(e.clientY); rx(e.clientX); ry(e.clientY); }, { passive: true });
+    $$("[data-cursor], .story, .chip, input, select, textarea").forEach(el => {
+      el.addEventListener("pointerenter", () => $("#ring").classList.add("big"));
+      el.addEventListener("pointerleave", () => $("#ring").classList.remove("big"));
+    });
+    $$(".magnetic").forEach(el => {
+      const mx = gsap.quickTo(el, "x", { duration: .6, ease: "elastic.out(1,.4)" }), my = gsap.quickTo(el, "y", { duration: .6, ease: "elastic.out(1,.4)" });
+      el.addEventListener("pointermove", e => { const r = el.getBoundingClientRect(); mx((e.clientX - r.left - r.width / 2) * .3); my((e.clientY - r.top - r.height / 2) * .35); });
+      el.addEventListener("pointerleave", () => { mx(0); my(0); });
+    });
+    /* 3D tilt on service cards */
+    $$(".tilt").forEach(el => {
+      const tx = gsap.quickTo(el, "rotationY", { duration: .8, ease: "power3" }), ty = gsap.quickTo(el, "rotationX", { duration: .8, ease: "power3" });
+      el.addEventListener("pointermove", e => {
+        const r = el.getBoundingClientRect(), px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
+        tx((px - .5) * 14); ty((.5 - py) * 14);
+        el.style.setProperty("--mx", px * 100 + "%"); el.style.setProperty("--my", py * 100 + "%");
+      });
+      el.addEventListener("pointerleave", () => { tx(0); ty(0); });
+    });
+  }
+
+  if (reduce) { loader.remove(); return; }
+
+  /* ---------- split headings ---------- */
+  const splits = [];
+  document.fonts.ready.then(() => {
+    const heroSplit = SplitText.create("#heroTitle", { type: "lines,words", mask: "lines", linesClass: "line-mask" });
+
+    /* preloader -> hero intro */
+    const intro = gsap.timeline({ defaults: { ease: "expo.out" } });
+    intro.from("#loader .name span", { yPercent: 110, duration: 1, stagger: .05 })
+         .to("#loader .bar i", { scaleX: 1, duration: .9, ease: "power2.inOut" }, "-=.6")
+         .to("#loader .name span", { yPercent: -110, duration: .7, stagger: .03, ease: "expo.in" }, "+=.1")
+         .to("#loader", { yPercent: -100, duration: 1, ease: "expo.inOut" }, "-=.3")
+         .add(() => { loader.remove(); lenis && lenis.start(); window.dispatchEvent(new Event("intro-done")); })
+         .from(heroSplit.words, { yPercent: 115, duration: 1.4, stagger: .045 }, "-=.55")
+         .from(".hero-fade", { y: 30, opacity: 0, duration: 1.2, stagger: .1 }, "-=1.1")
+         .from("#hdr > *", { y: -24, opacity: 0, duration: 1, stagger: .08, clearProps: "transform" }, "<");
+
+    $$(".split").forEach(el => {
+      const s = SplitText.create(el, { type: "lines", mask: "lines", linesClass: "line-mask" });
+      splits.push(s);
+      gsap.from(s.lines, { yPercent: 110, duration: 1.3, ease: "expo.out", stagger: .09,
+        scrollTrigger: { trigger: el, start: "top 86%" } });
+    });
+    ScrollTrigger.refresh();
+  });
+
+  /* ---------- generic reveals ---------- */
+  $$(".reveal").forEach(el => gsap.from(el, { y: 50, opacity: 0, duration: 1.2, ease: "expo.out",
+    scrollTrigger: { trigger: el, start: "top 88%" } }));
+  gsap.from(".svc", { y: 80, opacity: 0, rotationX: -12, transformOrigin: "50% 100%", duration: 1.3, ease: "expo.out", stagger: { each: .08, grid: "auto" },
+    scrollTrigger: { trigger: ".services", start: "top 82%" } });
+
+  /* counters */
+  $$(".count").forEach(el => {
+    const to = +el.dataset.to, dec = +(el.dataset.dec || 0), o = { v: 0 };
+    gsap.to(o, { v: to, duration: 2, ease: "power2.out", scrollTrigger: { trigger: el, start: "top 90%" },
+      onUpdate: () => el.textContent = o.v.toFixed(dec) });
+  });
+
+  /* hero parallax while leaving */
+  gsap.to(".hero-inner", { yPercent: -18, opacity: 0, ease: "none", scrollTrigger: { trigger: "#hero", start: "top top", end: "bottom top", scrub: true } });
+
+  /* process rail */
+  gsap.to("#rail", { scaleX: 1, ease: "none", scrollTrigger: { trigger: "#steps", start: "top 80%", end: "bottom 55%", scrub: 1 } });
+  gsap.from(".step", { y: 40, opacity: 0, duration: 1.1, ease: "expo.out", stagger: .12, scrollTrigger: { trigger: "#steps", start: "top 80%" } });
+
+  /* horizontal gallery (desktop) */
+  const mm = gsap.matchMedia();
+  mm.add("(min-width: 961px)", () => {
+    const track = $("#track");
+    const dist = () => track.scrollWidth - innerWidth;
+    const tween = gsap.to(track, { x: () => -dist(), ease: "none",
+      scrollTrigger: { trigger: "#work", start: "top top", end: () => "+=" + dist(), pin: true, scrub: 1, invalidateOnRefresh: true, anticipatePin: 1 } });
+    $$(".story .art").forEach(art => gsap.fromTo(art, { xPercent: -6 }, { xPercent: 6, ease: "none",
+      scrollTrigger: { trigger: art.parentElement, containerAnimation: tween, start: "left right", end: "right left", scrub: true } }));
+  });
+  mm.add("(max-width: 960px)", () => {
+    $$(".story").forEach(s => gsap.from(s, { y: 60, opacity: 0, duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: s, start: "top 90%" } }));
+  });
+
+  addEventListener("load", () => ScrollTrigger.refresh());
+})();
+</script>
+
+<!-- 3D hero: falling rose petals and warm fairy lights, animated on the GPU -->
+<script type="module">
+import * as THREE from "three";
+const canvas = document.getElementById("gl");
+const hero = document.getElementById("hero");
+const reduce = window.__reduce;
+const small = innerWidth < 760 || (navigator.hardwareConcurrency || 8) <= 4;
+
+let renderer;
+try { renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: true, powerPreference: "high-performance" }); }
+catch (e) { canvas.remove(); throw e; }
+const DPR = Math.min(devicePixelRatio, small ? 1 : 1.25);
+renderer.setPixelRatio(DPR);
+renderer.setClearColor(0x000000, 0);
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 60);
+camera.position.set(0, 0, 10);
+
+/* ---- petals: one instanced mesh, motion computed in the vertex shader ---- */
+const PETALS = small ? 150 : 360;
+const pGeo = new THREE.InstancedBufferGeometry().copy(new THREE.PlaneGeometry(1, 1.3, 3, 4));
+pGeo.instanceCount = PETALS;
+const offs = new Float32Array(PETALS * 3), rnd = new Float32Array(PETALS * 4);
+for (let i = 0; i < PETALS; i++) {
+  offs[i*3] = (Math.random() - .5) * 22; offs[i*3+1] = (Math.random() - .5) * 16; offs[i*3+2] = -2.5 - Math.random() * 11;
+  rnd[i*4] = .35 + Math.random() * .55; rnd[i*4+1] = Math.random(); rnd[i*4+2] = .16 + Math.random() * .2; rnd[i*4+3] = .4 + Math.random() * 1.2;
+}
+pGeo.setAttribute("aOff", new THREE.InstancedBufferAttribute(offs, 3));
+pGeo.setAttribute("aRnd", new THREE.InstancedBufferAttribute(rnd, 4));
+const uniforms = { uTime: { value: 0 }, uScroll: { value: 0 }, uMouse: { value: new THREE.Vector2() } };
+const pMat = new THREE.ShaderMaterial({
+  uniforms, side: THREE.DoubleSide,
+  vertexShader: `
+    attribute vec3 aOff; attribute vec4 aRnd;
+    uniform float uTime; uniform float uScroll; uniform vec2 uMouse;
+    varying vec2 vUv; varying float vShade; varying float vGold; varying float vFog;
+    mat3 rotX(float a){float c=cos(a),s=sin(a);return mat3(1.,0.,0.,0.,c,-s,0.,s,c);}
+    mat3 rotY(float a){float c=cos(a),s=sin(a);return mat3(c,0.,s,0.,1.,0.,-s,0.,c);}
+    mat3 rotZ(float a){float c=cos(a),s=sin(a);return mat3(c,-s,0.,s,c,0.,0.,0.,1.);}
+    void main(){
+      vUv = uv;
+      float t = uTime * aRnd.x + aRnd.y * 40.;
+      vec3 p = position * aRnd.z;
+      p.z += (pow(uv.x - .5, 2.) * 1.4 - pow(uv.y - .5, 2.) * .5) * aRnd.z;   /* curl the petal */
+      mat3 R = rotY(t * aRnd.w) * rotX(t * aRnd.w * .7 + aRnd.y * 6.28) * rotZ(sin(t * .5) * .8);
+      vec3 n = R * vec3(0., 0., 1.);
+      p = R * p;
+      vec3 base = aOff;
+      base.y = mod(aOff.y - uTime * aRnd.x * .55 + 8., 16.) - 8.;            /* fall and wrap */
+      base.x += sin(t * .6 + aRnd.y * 6.) * .9 + uMouse.x * (aOff.z + 7.) * .05;
+      base.z += cos(t * .4) * .6 + uScroll * 5.;
+      base.y += uMouse.y * (aOff.z + 7.) * .04;
+      vec4 mv = modelViewMatrix * vec4(base + p, 1.);
+      vShade = .55 + .45 * abs(n.z);
+      vGold = step(.86, aRnd.y);
+      vFog = smoothstep(22., 4., -mv.z);
+      gl_Position = projectionMatrix * mv;
+    }`,
+  fragmentShader: `
+    varying vec2 vUv; varying float vShade; varying float vGold; varying float vFog;
+    void main(){
+      float y = vUv.y;
+      float w = pow(sin(3.14159 * clamp(y * .92 + .04, 0., 1.)), .75) * .5;   /* petal outline */
+      w *= 1. - .25 * smoothstep(.85, 1., y);
+      float d = abs(vUv.x - .5);
+      if (d > w) discard;
+      vec3 rose = mix(vec3(.80,.36,.40), vec3(.97,.80,.76), y);
+      vec3 gold = mix(vec3(.88,.50,.12), vec3(.99,.80,.36), y);
+      vec3 col = mix(rose, gold, vGold);
+      col *= vShade;
+      col += .08 * (1. - d / max(w, .001));                                   /* soft centre sheen */
+      col = mix(vec3(.17,.09,.19), col, vFog);
+      gl_FragColor = vec4(col, 1.);
+    }`
 });
-document.getElementById("chips").addEventListener("click",e=>{const c=e.target.closest(".chip"); if(c) c.classList.toggle("on");});
-const b=$("#fBudget"), show=()=>$("#bval").textContent=(b.value>=15?"₹15 lakh+":"₹"+b.value+" lakh");
-b.oninput=show; show();
-$("#fDate").min=new Date().toISOString().slice(0,10);
-$("#enqForm").onsubmit=e=>{
-  e.preventDefault();
-  const fx=[...document.querySelectorAll(".chip.on")].map(c=>c.textContent).join(", ")||"Not chosen";
-  const d=$("#fDate").value? new Date($("#fDate").value).toLocaleDateString("en-IN",{day:"numeric",month:"long",year:"numeric"}):"";
-  const rows=[["Functions",fx],["Date",d],["Venue",$("#fVenue").value||"Not decided"],["Guests",$("#fGuests").value],["Theme",$("#fTheme").value||"Open to ideas"],["Decor budget",$("#bval").textContent]];
-  $("#dName").textContent=$("#fName").value.split(" ")[0];
-  $("#sum").innerHTML=rows.map(r=>`<div><span>${r[0]}</span><b>${r[1]}</b></div>`).join("");
-  $("#done").classList.add("show");
-};
+scene.add(new THREE.Mesh(pGeo, pMat));
+
+/* ---- fairy lights: additive glowing points ---- */
+const LIGHTS = small ? 180 : 380;
+const lGeo = new THREE.BufferGeometry();
+const lp = new Float32Array(LIGHTS * 3), ls = new Float32Array(LIGHTS * 2);
+for (let i = 0; i < LIGHTS; i++) {
+  lp[i*3] = (Math.random() - .5) * 26; lp[i*3+1] = (Math.random() - .3) * 14; lp[i*3+2] = -Math.random() * 14 - 1;
+  ls[i*2] = 5 + Math.random() * 13; ls[i*2+1] = Math.random() * 6.28;
+}
+lGeo.setAttribute("position", new THREE.BufferAttribute(lp, 3));
+lGeo.setAttribute("aS", new THREE.BufferAttribute(ls, 2));
+const lMat = new THREE.ShaderMaterial({
+  uniforms: { ...uniforms, uDpr: { value: DPR } },
+  transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+  vertexShader: `
+    attribute vec2 aS; uniform float uTime; uniform float uDpr; uniform float uScroll; uniform vec2 uMouse;
+    varying float vA;
+    void main(){
+      vec3 p = position;
+      p.x += uMouse.x * (p.z + 9.) * .03; p.y += uMouse.y * (p.z + 9.) * .03 + sin(uTime * .3 + aS.y) * .12;
+      p.z += uScroll * 4.;
+      vec4 mv = modelViewMatrix * vec4(p, 1.);
+      gl_PointSize = min(aS.x * uDpr * (6. / -mv.z), 26. * uDpr);
+      vA = (.45 + .55 * sin(uTime * 1.6 + aS.y * 3.)) * smoothstep(24., 3., -mv.z);
+      gl_Position = projectionMatrix * mv;
+    }`,
+  fragmentShader: `
+    varying float vA;
+    void main(){
+      float d = length(gl_PointCoord - .5);
+      float a = smoothstep(.5, 0., d); a = a * a;
+      gl_FragColor = vec4(vec3(1., .82, .52) * a * vA, a * vA);
+    }`
+});
+scene.add(new THREE.Points(lGeo, lMat));
+
+/* ---- golden arch outline ---- */
+const archMat = new THREE.MeshBasicMaterial({ color: 0xe8c47a, transparent: true, opacity: .55 });
+const arch = new THREE.Group();
+const a1 = new THREE.Mesh(new THREE.TorusGeometry(3.1, .018, 8, 160, Math.PI), archMat);
+const a2 = new THREE.Mesh(new THREE.TorusGeometry(2.75, .01, 8, 160, Math.PI), archMat.clone()); a2.material.opacity = .3;
+const legGeo = new THREE.CylinderGeometry(.018, .018, 6, 6);
+const l1 = new THREE.Mesh(legGeo, archMat); l1.position.set(3.1, -3, 0);
+const l2 = new THREE.Mesh(legGeo, archMat); l2.position.set(-3.1, -3, 0);
+arch.add(a1, a2, l1, l2); arch.position.set(innerWidth > 960 ? 3.6 : 0, -.2, -3); scene.add(arch);
+
+/* ---- size, input, loop ---- */
+function size() {
+  const w = hero.clientWidth, h = hero.clientHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+  arch.position.x = w > 960 ? 3.6 : 0; arch.scale.setScalar(w > 960 ? 1 : .8);
+}
+size(); addEventListener("resize", size);
+
+const target = new THREE.Vector2(), mouse = uniforms.uMouse.value;
+addEventListener("pointermove", e => { target.set(e.clientX / innerWidth - .5, .5 - e.clientY / innerHeight); }, { passive: true });
+
+let visible = true, running = false, last = performance.now(), time = 0;
+const io = new IntersectionObserver(([en]) => { visible = en.isIntersecting; toggle(); }, { threshold: 0 });
+io.observe(hero);
+document.addEventListener("visibilitychange", toggle);
+function toggle() { const should = visible && !document.hidden && !reduce; if (should && !running) { running = true; last = performance.now(); renderer.setAnimationLoop(frame); } else if (!should && running) { running = false; renderer.setAnimationLoop(null); } }
+
+function frame(now) {
+  const dt = Math.min((now - last) / 1000, .05); last = now; time += dt;
+  uniforms.uTime.value = time;
+  mouse.lerp(target, 1 - Math.pow(.001, dt));
+  const sc = Math.min(Math.max(-hero.getBoundingClientRect().top / hero.clientHeight, 0), 1);
+  uniforms.uScroll.value = sc;
+  arch.rotation.y = mouse.x * .35 + Math.sin(time * .25) * .08; arch.rotation.x = -mouse.y * .15;
+  camera.position.x = mouse.x * .6; camera.position.y = mouse.y * .4; camera.lookAt(0, 0, -2);
+  renderer.render(scene, camera);
+}
+if (reduce) { uniforms.uTime.value = 12; renderer.render(scene, camera); }
+else toggle();
 </script>
 </body>
 </html>
