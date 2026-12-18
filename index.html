@@ -20,14 +20,14 @@ button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
 .serif{font-family:"Cormorant Garamond",Georgia,serif}
 .demo-bar{background:var(--ink);color:#e9e1ea;font-size:13px;text-align:center;padding:8px 14px}
 .demo-bar b{color:#e5c48a}
-header{position:absolute;top:0;left:0;right:0;z-index:10}
+header{position:relative;z-index:10;width:100%}
 .nav{display:flex;justify-content:space-between;align-items:center;height:78px;color:#fff}
 .logo{font-family:"Cormorant Garamond",serif;font-size:28px;letter-spacing:.04em;font-weight:600}
 .logo small{display:block;font-family:Manrope;font-size:10px;letter-spacing:.32em;text-transform:uppercase;opacity:.8;margin-top:-4px}
 .links{display:flex;gap:30px;font-size:14px;opacity:.92}
 .pill{border:1px solid rgba(255,255,255,.7);border-radius:40px;padding:10px 20px;font-size:14px;font-weight:600}
 
-.hero{position:relative;min-height:640px;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#2b1830}
+.hero{position:relative;min-height:640px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;overflow:hidden;background:#2b1830}
 .hero .bg{position:absolute;inset:0;background:
  radial-gradient(600px 400px at 80% 30%,rgba(229,196,138,.35),transparent 60%),
  radial-gradient(500px 500px at 15% 80%,rgba(201,137,122,.35),transparent 60%),
@@ -40,7 +40,7 @@ header{position:absolute;top:0;left:0;right:0;z-index:10}
  radial-gradient(circle at 34% 72%,#c9897a 0 20px,transparent 21px),radial-gradient(circle at 66% 75%,#e7a9a0 0 20px,transparent 21px),
  radial-gradient(circle at 78% 86%,#f3d3c3 0 22px,transparent 23px),radial-gradient(circle at 90% 70%,#c9897a 0 18px,transparent 19px),
  radial-gradient(ellipse at 50% 100%,#5d7a4f 0 60%,transparent 61%)}
-.hero .wrap{position:relative;padding-bottom:84px;width:100%}
+.hero > .wrap{position:relative;padding-top:40px;padding-bottom:84px;width:100%}
 .kick{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:#e5c48a;font-weight:700}
 .hero h1{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(44px,6vw,78px);line-height:1;margin:16px 0 18px;max-width:640px}
 .hero h1 em{color:#f0cdb9}
